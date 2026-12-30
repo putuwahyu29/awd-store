@@ -4,6 +4,12 @@ All notable changes to Awd Store are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-30
+
+### Added
+- Background APK downloads with progress, completion, and failure
+  notifications. Downloads keep running after leaving the app.
+
 ## [1.0.2] - 2026-12-30
 
 ### Fixed
@@ -14,7 +20,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Disposable Mail and TeleScreen in the catalog.
 - Real app logos in the catalog even before an app is installed.
 - Screenshots shown in full without cropping; tighter detail spacing.
-- Background APK downloads with progress and completion notifications.
 
 ## [1.0.1] - 2026-12-30
 
