@@ -142,6 +142,20 @@
       ]
     },
     {
+      "name": "Disposable Mail",
+      "repo": "awd-disposable-mail-android",
+      "package": "com.awd.disposablemail",
+      "category": "Komunikasi",
+      "categoryEn": "Communication",
+      "tagline": "Alias email permanen & sementara",
+      "taglineEn": "Permanent & disposable email aliases",
+      "description": "Client Android untuk server Awd Disposable Mail milikmu sendiri: kelola alias permanen dan email sementara, baca dan kirim email, dengan notifikasi email baru.",
+      "descriptionEn": "Android client for your own Awd Disposable Mail server: manage permanent aliases and disposable addresses, read and send mail, with new-mail notifications.",
+      "accent": "#00838F",
+      "homepage": "",
+      "screenshots": []
+    },
+    {
       "name": "Awd Store",
       "repo": "awd-store",
       "package": "com.awd.store",
