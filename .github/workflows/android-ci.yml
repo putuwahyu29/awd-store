@@ -107,4 +107,4 @@ jobs:
         with:
           name: Awd Store ${{ github.ref_name }}
           files: dist/AwdStore-*.apk
-          generate_release_notes: true
+          body_path: docs/release-notes-${{ github.ref_name }}.md
