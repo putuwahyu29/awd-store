@@ -4,6 +4,14 @@ All notable changes to Awd Store are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-30
+
+### Fixed
+- Screenshot viewer now swipes between images with a page counter and
+  dot indicator, and adapts to portrait and landscape.
+- Home cards no longer truncate text: two-line descriptions and a
+  shorter version label.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
