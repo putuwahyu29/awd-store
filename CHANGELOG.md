@@ -14,6 +14,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Disposable Mail and TeleScreen in the catalog.
 - Real app logos in the catalog even before an app is installed.
 - Screenshots shown in full without cropping; tighter detail spacing.
+- Background APK downloads with progress and completion notifications.
 
 ## [1.0.1] - 2026-12-30
 

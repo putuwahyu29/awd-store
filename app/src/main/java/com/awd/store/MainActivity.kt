@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -160,6 +161,7 @@ class StoreController(
     private val prefs = context.getSharedPreferences("awd_store", Context.MODE_PRIVATE)
     private val updateQueue = mutableStateListOf<String>()
     private var awaitingInstallerReturn = false
+    var isForeground = true
 
     val updateCount: Int get() = states.count { it.updateAvailable }
     val installedCount: Int get() = states.count { it.isInstalled }
@@ -303,32 +305,43 @@ class StoreController(
         }
         if (state.downloadProgress != null) return
         updateState(state.app.packageName) { it.copy(downloadProgress = 0f, error = null) }
-        scope.launch {
-            try {
-                val file = withContext(Dispatchers.IO) {
-                    GitHubClient.downloadApk(context, state.app, asset) { progress ->
-                        scope.launch(Dispatchers.Main) {
-                            updateState(state.app.packageName) {
-                                it.copy(downloadProgress = progress)
-                            }
+        // Unduhan jalan di foreground service: tetap berlanjut di latar
+        // belakang dengan notifikasi progres dan notifikasi selesai.
+        DownloadEvents.listener = { packageName, progress, error ->
+            var handled = false
+            scope.launch(Dispatchers.Main) {
+                val current = stateOf(packageName)
+                when {
+                    error != null -> {
+                        updateState(packageName) { it.copy(downloadProgress = null) }
+                        if (current != null) {
+                            message = strings.downloadFailed(current.app.name, error)
+                        }
+                    }
+                    progress != null ->
+                        updateState(packageName) { it.copy(downloadProgress = progress) }
+                    else -> {
+                        updateState(packageName) { it.copy(downloadProgress = null) }
+                        val file = current?.asset?.let { a ->
+                            java.io.File(
+                                java.io.File(context.cacheDir, "apks"),
+                                a.name.replace(Regex("[^A-Za-z0-9._-]"), "_")
+                            )
+                        }
+                        if (isForeground && file != null && file.exists()) {
+                            awaitingInstallerReturn = true
+                            DeviceApps.launchInstaller(context, file)
                         }
                     }
                 }
-                when (val verify = DeviceApps.verifyApk(context, file, state.app.packageName)) {
-                    DeviceApps.VerifyResult.Ok -> {
-                        awaitingInstallerReturn = true
-                        DeviceApps.launchInstaller(context, file)
-                    }
-                    is DeviceApps.VerifyResult.Rejected -> message = verify.reason
-                }
-            } catch (e: Exception) {
-                message = strings.downloadFailed(
-                    state.app.name, e.message ?: "network"
-                )
-            } finally {
-                updateState(state.app.packageName) { it.copy(downloadProgress = null) }
             }
+            handled = isForeground
+            handled
         }
+        DownloadService.start(
+            context, state.app, asset,
+            english = strings === EnglishStrings,
+        )
     }
 
     /** Perbarui semua aplikasi yang punya pembaruan, satu per satu. */
@@ -535,7 +548,11 @@ fun StoreScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) controller.onResume()
+            if (event == Lifecycle.Event.ON_RESUME) {
+                controller.isForeground = true
+                controller.onResume()
+            }
+            if (event == Lifecycle.Event.ON_PAUSE) controller.isForeground = false
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -550,7 +567,21 @@ fun StoreScreen(
         }
     }
 
+    val notificationPermission = rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { }
+    fun ensureNotificationPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                context, android.Manifest.permission.POST_NOTIFICATIONS
+            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     fun requestInstall(state: AppState) {
+        ensureNotificationPermission()
         if (DeviceApps.canInstall(context)) {
             controller.downloadAndInstall(state)
         } else {
@@ -560,6 +591,7 @@ fun StoreScreen(
     }
 
     fun requestUpdateAll() {
+        ensureNotificationPermission()
         if (DeviceApps.canInstall(context)) {
             controller.updateAll()
         } else {

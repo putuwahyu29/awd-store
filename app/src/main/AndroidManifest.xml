@@ -11,6 +11,11 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- Unduhan APK di latar belakang + notifikasi progresnya -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Visibilitas paket (Android 11+): hanya aplikasi AWD sendiri yang
          perlu dilihat status terpasang / versinya. -->
     <queries>
@@ -22,6 +27,8 @@
         <package android:name="com.awd.telephoto" />
         <package android:name="com.awd.driverouter" />
         <package android:name="com.awd.r2cloud" />
+        <package android:name="com.awd.disposablemail" />
+        <package android:name="com.awd.telescreen" />
         <!-- Aplikasi katalog dinamis yang terpasang bisa dideteksi -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -54,6 +61,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name="com.awd.store.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- Berbagi file APK hasil unduhan ke installer sistem -->
         <provider
