@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Mengambil daftar rilis + mengunduh APK dari GitHub -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Memasang / memperbarui aplikasi dari dalam Awd Store.
+         Pengguna tetap harus mengizinkan "instal aplikasi tidak dikenal"
+         untuk Awd Store dan menekan Instal di dialog sistem. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Visibilitas paket (Android 11+): hanya aplikasi AWD sendiri yang
+         perlu dilihat status terpasang / versinya. -->
+    <queries>
+        <package android:name="com.awd.store" />
+        <package android:name="com.awd.wristroute" />
+        <package android:name="com.awd.watchshutter" />
+        <package android:name="com.awd.huaface" />
+        <package android:name="com.awd.teledrive" />
+        <package android:name="com.awd.telephoto" />
+        <package android:name="com.awd.driverouter" />
+        <package android:name="com.awd.r2cloud" />
+        <!-- Aplikasi katalog dinamis yang terpasang bisa dideteksi -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AwdStore"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name="com.awd.store.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|locale|layoutDirection|uiMode|density|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Berbagi file APK hasil unduhan ke installer sistem -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.awd.store.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

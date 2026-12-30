@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Etalase toko -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,34 L70,34 L74,46 Q74,50 70.5,50 Q67,50 67,46.5 Q67,50 63.5,50 Q60,50 60,46.5 Q60,50 56.5,50 Q53,50 53,46.5 Q53,50 49.5,50 Q46,50 46,46.5 Q46,50 42.5,50 Q39,50 39,46.5 Q39,50 37.5,50 Q34,50 34,46 Z" />
+    <path
+        android:fillColor="#0B3D91"
+        android:pathData="M45,34 L46.5,34 L46,46 L44.8,46 Z M53,34 L54.5,34 L54.2,46 L53,46 Z M61,34 L62.5,34 L62.4,46 L61.2,46 Z" />
+    <!-- Badan tas -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,50 L68,50 Q72,50 72,54 L72,70 Q72,74 68,74 L40,74 Q36,74 36,70 L36,54 Q36,50 40,50 Z" />
+    <!-- Panah unduh -->
+    <path
+        android:fillColor="#0B3D91"
+        android:pathData="M51,55 L57,55 L57,61 L60,61 L54,67 L48,61 L51,61 Z" />
+    <path
+        android:fillColor="#0096DC"
+        android:pathData="M47,68 L61,68 Q62.5,68 62.5,69.5 Q62.5,71 61,71 L47,71 Q45.5,71 45.5,69.5 Q45.5,68 47,68 Z" />
+</vector>

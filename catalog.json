@@ -1,0 +1,150 @@
+{
+  "apps": [
+    {
+      "name": "WristRoute",
+      "repo": "wristroute",
+      "package": "com.awd.wristroute",
+      "category": "Jam Huawei",
+      "categoryEn": "Huawei Watch",
+      "tagline": "Navigasi peta langsung ke jam",
+      "taglineEn": "Map navigation straight to your watch",
+      "description": "Panduan arah Google Maps dan rute GPX OpenStreetMap diteruskan langsung ke smartwatch Huawei, lengkap dengan panah manuver dan jarak belokan berikutnya di pergelangan tangan.",
+      "descriptionEn": "Google Maps directions and OpenStreetMap GPX routes sent straight to your Huawei smartwatch, with maneuver arrows and distance to the next turn on your wrist.",
+      "accent": "#00897B",
+      "homepage": "https://huawrist.biz.id",
+      "screenshots": [
+        "https://huawrist.biz.id/images/wristroute-screenshot.svg"
+      ]
+    },
+    {
+      "name": "WatchShutter",
+      "repo": "watchshutter",
+      "package": "com.awd.watchshutter",
+      "category": "Jam Huawei",
+      "categoryEn": "Huawei Watch",
+      "tagline": "Jam Huawei jadi tombol shutter kamera",
+      "taglineEn": "Huawei watch as a camera shutter button",
+      "description": "Memfoto jarak jauh memakai kamera bawaan HP non-Huawei, dikendalikan langsung dari jam atau band Huawei tanpa aplikasi kamera tambahan yang hasil fotonya jelek.",
+      "descriptionEn": "Take photos remotely with your non-Huawei phone's stock camera, controlled directly from your Huawei watch or band without a poor-quality extra camera app.",
+      "accent": "#EF6C00",
+      "homepage": "https://huawrist.biz.id",
+      "screenshots": [
+        "https://huawrist.biz.id/images/watchshutter-screenshot.svg"
+      ]
+    },
+    {
+      "name": "HuaFace Studio",
+      "repo": "huaface",
+      "package": "com.awd.huaface",
+      "category": "Jam Huawei",
+      "categoryEn": "Huawei Watch",
+      "tagline": "Editor & installer watchface Huawei",
+      "taglineEn": "Huawei watchface editor & installer",
+      "description": "Katalog watchface gratis, editor tampilan, dan installer file .hwt langsung ke jam dan band Huawei lewat Bluetooth.",
+      "descriptionEn": "A free watchface catalog, face editor, and .hwt installer that sends faces straight to Huawei watches and bands over Bluetooth.",
+      "accent": "#7B1FA2",
+      "homepage": "https://huawrist.biz.id",
+      "screenshots": [
+        "https://huawrist.biz.id/images/huaface-studio-screenshot.svg"
+      ]
+    },
+    {
+      "name": "TeleDrive",
+      "repo": "awd-teledrive-android",
+      "package": "com.awd.teledrive",
+      "category": "Cloud & File",
+      "categoryEn": "Cloud & Files",
+      "tagline": "Telegram jadi cloud storage pribadi",
+      "taglineEn": "Telegram as your personal cloud storage",
+      "description": "Mengubah akun Telegram menjadi drive pribadi tanpa batas: kelola file, backup otomatis di latar belakang, dan navigasi media dengan antarmuka Material 3.",
+      "descriptionEn": "Turn your Telegram account into an unlimited personal drive: manage files, back up automatically in the background, and browse media with a Material 3 interface.",
+      "accent": "#1565C0",
+      "homepage": "https://teledrive.biz.id",
+      "screenshots": [
+        "https://teledrive.biz.id/screenshots/teledrive-android/home.jpg",
+        "https://teledrive.biz.id/screenshots/teledrive-android/media.jpg",
+        "https://teledrive.biz.id/screenshots/teledrive-android/preview.jpg",
+        "https://teledrive.biz.id/screenshots/teledrive-android/stared.jpg",
+        "https://teledrive.biz.id/screenshots/teledrive-android/tranfer.jpg",
+        "https://teledrive.biz.id/screenshots/teledrive-android/auto_backup.jpg"
+      ]
+    },
+    {
+      "name": "TelePhoto",
+      "repo": "awd-telephoto-android",
+      "package": "com.awd.telephoto",
+      "category": "Cloud & File",
+      "categoryEn": "Cloud & Files",
+      "tagline": "Galeri dengan backup terenkripsi",
+      "taglineEn": "Gallery with encrypted backup",
+      "description": "Galeri foto dan video dengan backup cloud terenkripsi end-to-end ke Telegram. Privasi tetap di tanganmu, enkripsi dilakukan di perangkat sebelum diunggah.",
+      "descriptionEn": "A photo and video gallery with end-to-end encrypted cloud backup to Telegram. Encryption happens on your device before anything is uploaded.",
+      "accent": "#AD1457",
+      "homepage": "https://telephoto.biz.id",
+      "screenshots": [
+        "https://telephoto.biz.id/screenshots/telephoto-android/library.jpg",
+        "https://telephoto.biz.id/screenshots/telephoto-android/photo.jpg",
+        "https://telephoto.biz.id/screenshots/telephoto-android/preview.jpg",
+        "https://telephoto.biz.id/screenshots/telephoto-android/info.jpg",
+        "https://telephoto.biz.id/screenshots/telephoto-android/sync.jpg",
+        "https://telephoto.biz.id/screenshots/telephoto-android/settings.jpg"
+      ]
+    },
+    {
+      "name": "DriveRouter",
+      "repo": "awd-driverouter-android",
+      "package": "com.awd.driverouter",
+      "category": "Cloud & File",
+      "categoryEn": "Cloud & Files",
+      "tagline": "Satu aplikasi untuk banyak cloud",
+      "taglineEn": "One app for many clouds",
+      "description": "Manajer file yang menjembatani banyak layanan cloud storage dalam satu pengalaman yang rapi, dibangun dengan Kotlin dan Jetpack Compose.",
+      "descriptionEn": "A file manager that bridges multiple cloud storage services into one clean experience, built with Kotlin and Jetpack Compose.",
+      "accent": "#2E7D32",
+      "homepage": "https://driverouter.biz.id",
+      "screenshots": [
+        "https://driverouter.biz.id/screenshots/driverouter-android/home.jpg",
+        "https://driverouter.biz.id/screenshots/driverouter-android/drawer.jpg",
+        "https://driverouter.biz.id/screenshots/driverouter-android/account.jpg",
+        "https://driverouter.biz.id/screenshots/driverouter-android/backup.jpg",
+        "https://driverouter.biz.id/screenshots/driverouter-android/strategy.jpg",
+        "https://driverouter.biz.id/screenshots/driverouter-android/upload.jpg"
+      ]
+    },
+    {
+      "name": "R2Cloud",
+      "repo": "awd-r2cloud-android",
+      "package": "com.awd.r2cloud",
+      "category": "Cloud & File",
+      "categoryEn": "Cloud & Files",
+      "tagline": "Klien Cloudflare R2 di HP",
+      "taglineEn": "Cloudflare R2 client for your phone",
+      "description": "Kelola bucket Cloudflare R2, jelajahi file, dan otomatisasi backup latar belakang dengan antarmuka Material 3 yang bersih.",
+      "descriptionEn": "Manage Cloudflare R2 buckets, browse files, and automate background backups with a clean Material 3 interface.",
+      "accent": "#D84315",
+      "homepage": "https://r2cloud.biz.id",
+      "screenshots": [
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/home.jpg",
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/bucket.jpg",
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/list.jpg",
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/preview.jpg",
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/backup.jpg",
+        "https://r2cloud.biz.id/screenshots/r2cloud-android/settings.jpg"
+      ]
+    },
+    {
+      "name": "Awd Store",
+      "repo": "awd-store",
+      "package": "com.awd.store",
+      "category": "Sistem",
+      "categoryEn": "System",
+      "tagline": "Toko aplikasi resmi",
+      "taglineEn": "The official app store",
+      "description": "Semua aplikasi dalam satu tempat: cek pembaruan, unduh, pasang, perbarui, dan hapus langsung dari rilis GitHub resmi tanpa perlu membuka browser.",
+      "descriptionEn": "All apps in one place: check for updates, download, install, update, and uninstall straight from official GitHub releases without opening a browser.",
+      "accent": "#0B3D91",
+      "homepage": "",
+      "screenshots": []
+    }
+  ]
+}
