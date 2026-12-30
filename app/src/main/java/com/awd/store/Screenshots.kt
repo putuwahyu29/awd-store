@@ -43,11 +43,17 @@ object ScreenshotLoader {
                 .digest(url.toByteArray())
                 .joinToString("") { "%02x".format(it) }
             val file = File(dir, name)
-            val bytes = if (file.exists() && file.length() > 0) {
+            val bytes = (if (url.startsWith("data:image/")) {
+                try {
+                    Base64.decode(url.substringAfter("base64,", ""), Base64.DEFAULT)
+                } catch (e: Exception) {
+                    null
+                }
+            } else if (file.exists() && file.length() > 0) {
                 file.readBytes()
             } else {
                 download(url)?.also { file.writeBytes(it) }
-            } ?: return@withContext null
+            }) ?: return@withContext null
             decode(bytes)?.also { memory[url] = it }
         }
     }

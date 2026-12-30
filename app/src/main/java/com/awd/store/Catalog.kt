@@ -28,6 +28,8 @@ data class CatalogApp(
     val homepage: String? = null,
     /** Tangkapan layar versi Android dari homepage resmi. */
     val screenshots: List<String> = emptyList(),
+    /** Logo asli aplikasi (https atau data:image), null bila belum ada. */
+    val icon: String? = null,
     val isSelf: Boolean = false,
 ) {
     val repoUrl: String get() = "https://github.com/$GITHUB_OWNER/$repo"

@@ -82,7 +82,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -1097,9 +1099,17 @@ fun SummaryCard(
 @Composable
 fun AppIcon(state: AppState, size: Int = 56) {
     val context = LocalContext.current
-    val bitmap = remember(state.app.packageName, state.installed?.versionName) {
+    val installedBitmap = remember(state.app.packageName, state.installed?.versionName) {
         if (state.isInstalled) DeviceApps.appIcon(context, state.app.packageName) else null
     }
+    val catalogBitmap by produceState<android.graphics.Bitmap?>(
+        initialValue = null, state.app.icon
+    ) {
+        value = state.app.icon?.let {
+            ScreenshotLoader.load(context.applicationContext, it)
+        }
+    }
+    val bitmap = installedBitmap ?: catalogBitmap
     Box(
         modifier = Modifier
             .size(size.dp)
@@ -1626,7 +1636,6 @@ fun AppDetail(
         }
 
         state.app.homepage?.let { home ->
-            Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = { DeviceApps.openUrl(detailContext, home) },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
@@ -1640,13 +1649,13 @@ fun AppDetail(
         }
 
         if (state.app.screenshots.isNotEmpty()) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 strings.screenshots,
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(2.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(state.app.screenshots.size) { index ->
                     val url = state.app.screenshots[index]
@@ -1662,6 +1671,7 @@ fun AppDetail(
                                 MaterialTheme.colorScheme.surfaceVariant,
                                 RoundedCornerShape(16.dp)
                             ),
+                        contentScale = ContentScale.Fit,
                         onClick = { fullscreenShot = index }
                     )
                 }
@@ -1731,7 +1741,7 @@ fun AppDetail(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(horizontal = 12.dp, vertical = 56.dp),
+                            .padding(horizontal = 8.dp, vertical = 48.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         ScreenshotImage(

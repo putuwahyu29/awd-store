@@ -102,7 +102,8 @@ class CatalogTest {
                "tagline":"Aplikasi baru","taglineEn":"New app",
                "description":"Deskripsi","descriptionEn":"Description",
                "accent":"#123456","homepage":"https://example.com",
-               "screenshots":["https://example.com/a.jpg","http://x/b.jpg"]},
+               "screenshots":["https://example.com/a.jpg","http://x/b.jpg"],
+               "icon":"https://example.com/logo.png"},
               {"name":"Rusak","repo":"../jahat","package":"bukan package"}
             ]}
         """.trimIndent()
@@ -111,6 +112,7 @@ class CatalogTest {
         assertEquals("New app", apps[0].taglineFor(AppLanguage.ENGLISH))
         assertEquals("Aplikasi baru", apps[0].taglineFor(AppLanguage.INDONESIAN))
         assertEquals(1, apps[0].screenshots.size)
+        assertEquals("https://example.com/logo.png", apps[0].icon)
         // entri Awd Store sendiri selalu dipertahankan
         val merged = RemoteCatalog.merge(apps)
         assertEquals(2, merged.size)

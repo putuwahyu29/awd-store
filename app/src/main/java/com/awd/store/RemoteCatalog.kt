@@ -87,6 +87,9 @@ object RemoteCatalog {
                 homepage = text("homepage")
                     .takeIf { it.startsWith("https://") },
                 screenshots = screenshots,
+                icon = text("icon")?.takeIf {
+                    it.startsWith("https://") || it.startsWith("data:image/")
+                },
                 isSelf = pkg == "com.awd.store",
             )
         }
