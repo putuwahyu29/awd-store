@@ -97,8 +97,8 @@ def main():
     root = tree.getroot()
     # AGP mengisi package/version dari gradle; manual: set di sini
     root.set("package", "com.awd.store")
-    root.set(f"{{{ANDROID_NS}}}versionCode", "10")
-    root.set(f"{{{ANDROID_NS}}}versionName", "1.0.1")
+    root.set(f"{{{ANDROID_NS}}}versionCode", "11")
+    root.set(f"{{{ANDROID_NS}}}versionName", "1.0.2")
     if root.find("uses-sdk") is None:
         sdk_el = ET.Element("uses-sdk")
         sdk_el.set(f"{{{ANDROID_NS}}}minSdkVersion", "26")
@@ -177,7 +177,7 @@ def main():
     unsigned = WORK / "unsigned.apk"
     cmd = [BT / "aapt2", "link", "-I", ANDROID_JAR, "--manifest", merged_manifest,
            "--java", gen_dir, "--min-sdk-version", "26", "--target-sdk-version", "35",
-           "--version-code", "10", "--version-name", "1.0.1",
+           "--version-code", "11", "--version-name", "1.0.2",
            "--auto-add-overlay", "-o", unsigned]
     if extra_pkgs:
         cmd += ["--extra-packages", ":".join(sorted(set(extra_pkgs)))]

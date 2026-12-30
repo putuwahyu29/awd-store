@@ -4,6 +4,15 @@ All notable changes to Awd Store are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-30
+
+### Fixed
+- Detail Info rows stay tidy with long repository names: proportional
+  label/value columns, right-aligned values that wrap cleanly.
+
+### Added
+- Disposable Mail and TeleScreen in the catalog.
+
 ## [1.0.1] - 2026-12-30
 
 ### Fixed

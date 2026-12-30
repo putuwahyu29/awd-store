@@ -156,6 +156,20 @@
       "screenshots": []
     },
     {
+      "name": "TeleScreen",
+      "repo": "awd-telescreen",
+      "package": "com.awd.telescreen",
+      "category": "Hiburan",
+      "categoryEn": "Entertainment",
+      "tagline": "Streaming video Telegram seperti YouTube",
+      "taglineEn": "YouTube-like Telegram video streaming",
+      "description": "Tonton video dari chat dan channel Telegram milikmu dengan tampilan seperti YouTube, di HP maupun Android TV. Login memakai api_id dan api_hash milikmu sendiri.",
+      "descriptionEn": "Watch videos from your own Telegram chats and channels in a YouTube-like interface, on your phone or Android TV. Sign in with your own api_id and api_hash.",
+      "accent": "#1565C0",
+      "homepage": "",
+      "screenshots": []
+    },
+    {
       "name": "Awd Store",
       "repo": "awd-store",
       "package": "com.awd.store",
