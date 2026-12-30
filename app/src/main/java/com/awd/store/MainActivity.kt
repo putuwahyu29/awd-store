@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.widthIn
@@ -1220,7 +1222,7 @@ fun AppRow(state: AppState, onClick: () -> Unit, onAction: () -> Unit) {
                         state.app.taglineFor(language),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp)
                     )
@@ -1408,7 +1410,7 @@ fun AppDetail(
     val strings = LocalStrings.current
     val language = LocalLanguage.current
     val english = language == AppLanguage.ENGLISH
-    var fullscreenShot by remember { mutableStateOf<String?>(null) }
+    var fullscreenShot by remember { mutableStateOf<Int?>(null) }
     val detailContext = LocalContext.current
     Column(
         modifier = Modifier
@@ -1645,7 +1647,8 @@ fun AppDetail(
             )
             Spacer(Modifier.height(10.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(state.app.screenshots) { url ->
+                items(state.app.screenshots.size) { index ->
+                    val url = state.app.screenshots[index]
                     ScreenshotImage(
                         url = url,
                         contentDescription = state.app.name,
@@ -1658,7 +1661,7 @@ fun AppDetail(
                                 MaterialTheme.colorScheme.surfaceVariant,
                                 RoundedCornerShape(16.dp)
                             ),
-                        onClick = { fullscreenShot = url }
+                        onClick = { fullscreenShot = index }
                     )
                 }
             }
@@ -1705,7 +1708,12 @@ fun AppDetail(
         }
     }
 
-    fullscreenShot?.let { url ->
+    fullscreenShot?.let { startIndex ->
+        val shots = state.app.screenshots
+        val pagerState = rememberPagerState(
+            initialPage = startIndex.coerceIn(0, shots.lastIndex),
+            pageCount = { shots.size }
+        )
         Dialog(
             onDismissRequest = { fullscreenShot = null },
             properties = DialogProperties(usePlatformDefaultWidth = false)
@@ -1714,20 +1722,69 @@ fun AppDetail(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black)
-                    .clickable { fullscreenShot = null },
-                contentAlignment = Alignment.Center
             ) {
-                ScreenshotImage(
-                    url = url,
-                    contentDescription = state.app.name,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
-                )
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier.fillMaxSize()
+                ) { page ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 12.dp, vertical = 56.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        ScreenshotImage(
+                            url = shots[page],
+                            contentDescription = state.app.name,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.TopCenter)
+                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = { fullscreenShot = null }) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = strings.close,
+                            tint = Color.White
+                        )
+                    }
+                    Text(
+                        "${pagerState.currentPage + 1} / ${shots.size}",
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                if (shots.size > 1) {
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 20.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        repeat(shots.size) { i ->
+                            Box(
+                                modifier = Modifier
+                                    .size(if (i == pagerState.currentPage) 8.dp else 6.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (i == pagerState.currentPage) Color.White
+                                        else Color.White.copy(alpha = 0.4f)
+                                    )
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
-
 @Composable
 fun InfoRow(label: String, value: String, divider: Boolean = true) {
     Row(
