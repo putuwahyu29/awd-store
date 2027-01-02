@@ -4,6 +4,12 @@ All notable changes to Awd Store are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2027-01-02
+
+### Security, Standards & Hygiene
+- Added `CODE_OF_CONDUCT.md`, `.github/dependabot.yml`, and `.github/pull_request_template.md`.
+- Bumped version to `1.0.4` (`versionCode` 13).
+
 ## [1.0.3] - 2026-12-30
 
 ### Added
